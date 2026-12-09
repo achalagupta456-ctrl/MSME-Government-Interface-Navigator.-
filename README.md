@@ -1,6 +1,7 @@
 # Navi — MSME Voice & Document Verification
 
-https://achalagupta456-ctrl.github.io/MSME-Government-Interface-Navigator.-/?utm_source=chatgpt.com
+https://achalagupta456-ctrl.github.io/MSME-Government-Interface-Navigator.-/?utm_source=chatgpt.com - Access the tool
+
 Navi is an independent browser-based preparation tool for micro, small and medium enterprises. One integrated workflow combines voice-first business intake, a reviewable transcript, indicative readiness checks, document text extraction and text-consistency comparison.
 
 **Navi is not a government website, registration portal, authorised filing service or legal adviser.** It is not affiliated with or endorsed by the Government of India or the Ministry of MSME. The three former Udyam destination links are not part of this interface; this is a self-contained preparation tool, not a portal-link directory.
