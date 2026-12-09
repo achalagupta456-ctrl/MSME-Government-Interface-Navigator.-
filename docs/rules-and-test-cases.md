@@ -1,45 +1,25 @@
-# Navi — MSME Readiness Navigator
+# Navi — MSME Voice & Document Verification: Rules and Test Cases
 
-Independent, voice-first demonstration interface for preparing a user to understand the Udyam Registration journey. This is not a government service, portal, authorised filing service or legal advice.
+## Product boundary
+One independent voice-first MSME intake and document text-consistency tool. Not a government website, registration portal, authorised filing service or legal adviser. The former three-link Udyam source directory is removed from the interface.
 
-## Identity and visual design
-Navi uses its own name, lettermark, violet/navy/mint palette and conversational layout. It intentionally does not use the Indian national emblem, Ashoka Chakra, national flag, ministry logo, government seals or visual language intended to suggest government ownership. Government references are clearly labelled as external official links.
+## Voice intake
+Browser Web Speech API recognition is attempted where supported. Locale options are offered, but availability and accuracy depend on browser, device, language and microphone permission. A typed transcript remains available as fallback. Candidate extraction uses limited keyword patterns for English, Hindi and Marathi and must be reviewed by the user. Browser speech synthesis provides optional read-aloud.
 
-## Voice interaction
-- Browser Web Speech API speech recognition, with language selection for Indian English, Hindi, Marathi, Bengali, Tamil, Telugu, Gujarati, Kannada and Punjabi.
-- Interim/final transcript display, start/stop controls and manual text fallback.
-- Optional browser speech synthesis reads back guidance.
-- Lightweight keyword extraction suggests form fields from English, Hindi and selected Marathi code-mixed phrases. The user must review all suggested values.
-- Speech recognition support and accuracy vary by browser/device. No benchmarked multilingual accuracy claim is made.
+## Document intake and comparison
+TXT, Markdown, CSV and text-based PDF extraction are supported. Scanned-image OCR is not. Selected non-sensitive business fields are checked for literal text presence in extracted content. A match is not document authentication, legal validation or government verification. Do not use identity documents or enter Aadhaar, PAN, GSTIN, OTP or bank details.
 
-## Document extraction
-- TXT, Markdown, CSV and text-based PDF extraction in the browser.
-- Scanned-image OCR is not implemented.
-- Use fictional, non-sensitive documents only. Do not upload Aadhaar, PAN, GSTIN, OTP or bank details.
+## Indicative classification ceilings
+Effective 1 April 2025: Micro ≤ ₹2.5 crore investment and ≤ ₹10 crore turnover; Small ≤ ₹25 crore and ≤ ₹100 crore; Medium ≤ ₹125 crore and ≤ ₹500 crore. Both criteria apply. Output is indicative only.
 
-## Official references
-- [Udyam portal – Important to Know](https://udyamregistration.gov.in/Important.aspx)
-- [Official new registration form](https://udyamregistration.gov.in/UdyamRegistration.aspx)
-- [Udyam Registration portal](https://udyamregistration.gov.in/)
+## Deterministic scenario suite
+1. **Changed business facts:** UAM / EM-II must route to migration / re-registration review.
+2. **Missing information:** missing required intake fields must block a clean readiness status.
+3. **Ambiguous eligibility:** unknown GST applicability must remain unresolved and trigger official review.
+4. **Requirement not met:** PAN unavailable must stop the clean pathway and trigger clarification.
+5. **Human escalation:** unclear legal form and Aadhaar-holder role must both trigger human review.
 
-The portal's published guidance says registration is free, paperless and based on self-declaration; Aadhaar is required; PAN/GST-linked information is used as applicable; and UAM/EM-II holders follow the relevant re-registration route. Verify the live official portal before acting.
+The UI exposes individual checks and a Run all five checks action. PASS/FAIL evidence is recorded locally. These are code-path checks, not independent policy decisions, usability testing or microphone benchmarks.
 
-## Five deterministic demonstration scenarios
-1. Changed business facts: UAM/EM-II changes the pathway to migration/re-registration review.
-2. Missing information: required missing facts are shown and a clean readiness status is blocked.
-3. Ambiguous eligibility: unknown GST applicability remains unresolved and is escalated.
-4. Requirement not met: PAN unavailable triggers stop and official clarification.
-5. Human escalation: unclear legal form and Aadhaar role require a human reviewer.
-
-The scenario runner records expected/actual outcomes and simple PASS/FAIL checks. These are functional checks only, not independent user testing or voice-language accuracy evaluations.
-
-## Classification screening thresholds
-Effective 1 April 2025, published ceilings are:
-- Micro: investment ≤ ₹2.5 crore and turnover ≤ ₹10 crore.
-- Small: investment ≤ ₹25 crore and turnover ≤ ₹100 crore.
-- Medium: investment ≤ ₹125 crore and turnover ≤ ₹500 crore.
-
-Both criteria apply. This prototype is a screening aid only; official classification depends on the applicable rules and linked government records.
-
-## Audit trail and limitations
-A browser-session event log records actions, timestamps, scenario results and document metadata. JSON evidence can be exported. The log is local, not tamper-proof and not server-side. No identity verification, live government API, secure back-end, official submission, scanned OCR or benchmarked speech evaluation is implemented.
+## Audit and scope
+Audit evidence is local to the browser session and not tamper-proof. No government API, identity verification, document authenticity verification or application submission is implemented.
