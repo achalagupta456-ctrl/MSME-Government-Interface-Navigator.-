@@ -22,12 +22,12 @@ Open `index.html` in a modern browser. For microphone access and speech recognit
 5. Local browser audit trail and downloadable JSON evaluation evidence.
 6. Indicative classification screening using published thresholds. Not an official eligibility determination.
 
-## Official references (external links)
-- [Udyam portal – Important to Know](https://udyamregistration.gov.in/Important.aspx)
-- [Official new registration form](https://udyamregistration.gov.in/UdyamRegistration.aspx)
-- [Udyam Registration portal](https://udyamregistration.gov.in/)
+## External reference destinations
+- [Registration guidance and requirements](https://udyamregistration.gov.in/Important.aspx)
+- [Start a new registration](https://udyamregistration.gov.in/UdyamRegistration.aspx)
+- [Registration information](https://udyamregistration.gov.in/)
 
-These are official government links, not pages created by this project. The prototype links out to them and does not imitate their identity.
+These destinations are maintained by the Udyam Registration portal. Navi uses independent labels and styling and opens them as external resources; they are not pages created or operated by this project.
 
 ## Safety and scope
 - Use fictional/demo facts only.
