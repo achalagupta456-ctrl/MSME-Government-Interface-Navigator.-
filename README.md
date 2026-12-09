@@ -1,40 +1,56 @@
-# MSME Government Interface Navigator
+# Navi — MSME Readiness Navigator
 
-A voice-first, single-journey prototype that helps an Indian micro/small business prepare for **Udyam Registration**. It collects business facts, applies transparent readiness checks, flags unknowns and exceptions, and prepares a mock hand-off pack. It does not submit anything to a government portal or claim registration/approval.
+An independent, voice-first prototype that helps small businesses organise information for the Udyam Registration journey. Navi offers multilingual browser speech input, transcript review, basic field suggestions, an indicative readiness screen, document text extraction, official-source links, scenario checks and a local audit export.
 
-## Run
-Open `index.html` in a modern browser. Voice input uses the browser Web Speech API where supported; text entry always remains available. The demo is client-side and uses fictional data only.
+**Navi is not a government website, Ministry of MSME service, authorised filing agent or legal adviser.** It is not affiliated with or endorsed by the Government of India. The interface uses its own identity and deliberately avoids government emblems, seals, flags, ministry marks or official-looking insignia.
 
-## Demo journey
-1. Select or enter the business profile.
-2. Answer the questions about legal form, existing Udyam/UAM registration, Aadhaar role, PAN/GST status, investment and turnover.
-3. Review the readiness decision, checklist, unresolved issues and mock application summary.
-4. Export a JSON readiness pack for review/escalation.
+## Open the demo locally
+Open `index.html` in a modern browser. For microphone access and speech recognition, use a supported browser such as Chrome and grant microphone permission. If speech recognition is unavailable, type or paste a transcript instead.
+
+## Voice interaction
+- Select English (India), Hindi, Marathi, Bengali, Tamil, Telugu, Gujarati, Kannada or Punjabi.
+- Start and stop speech input; review the transcript before extracting candidate facts.
+- Optional read-aloud guidance uses browser speech synthesis.
+- Lightweight keyword extraction recognises selected English, Hindi and Marathi phrases. It is not a robust multilingual language model; manually verify every suggested field.
+- Actual speech recognition support and accuracy vary by browser, device, language and ambient conditions.
+
+## Included demo capabilities
+1. Voice-first intake and transcript review.
+2. Five deterministic scenario checks: changed facts, missing information, ambiguous GST applicability, PAN unavailable and human escalation.
+3. Text extraction from TXT, Markdown, CSV and text-based PDF files. Scanned-image OCR is not included.
+4. Curated official-source index linking to the actual Udyam portal.
+5. Local browser audit trail and downloadable JSON evaluation evidence.
+6. Indicative classification screening using published thresholds. Not an official eligibility determination.
+
+## Official references (external links)
+- [Udyam portal – Important to Know](https://udyamregistration.gov.in/Important.aspx)
+- [Official new registration form](https://udyamregistration.gov.in/UdyamRegistration.aspx)
+- [Udyam Registration portal](https://udyamregistration.gov.in/)
+
+These are official government links, not pages created by this project. The prototype links out to them and does not imitate their identity.
 
 ## Safety and scope
-- This is a prototype, not a government service, legal opinion, eligibility guarantee or filing agent.
-- Never enter Aadhaar, PAN, GSTIN, OTP, bank details or other sensitive identifiers. The prototype deliberately does not request or store them.
-- The actual Udyam portal verifies identity and pulls linked data. This prototype cannot verify those records.
-- Unknown, conflicting or borderline facts are not silently treated as compliant; they are marked for human/official clarification.
-- No application is submitted. Continue only through the official portal after independently checking current requirements.
+- Use fictional/demo facts only.
+- Never enter Aadhaar, PAN, GSTIN, OTP, bank details or other sensitive identifiers. Do not upload identity documents.
+- The app does not validate identity, access government databases, submit forms or guarantee registration/eligibility.
+- Unknown, conflicting or borderline facts are flagged for official/human review.
+- Text extraction occurs in the browser; uploaded document content is not sent to a server by this static prototype. Only document metadata is included in the audit export.
+- The audit trail is local to the browser session and is not tamper-proof or server-side.
 
-## Official references
-- [Udyam Registration Portal – Important to Know](https://udyamregistration.gov.in/Important.aspx)
-- [Official new registration form](https://udyamregistration.gov.in/UdyamRegistration.aspx)
-- [Ministry of MSME portal](https://udyamregistration.gov.in/)
+## MSME classification screening thresholds
+Effective 1 April 2025, published ceilings are:
+- Micro: investment ≤ ₹2.5 crore and turnover ≤ ₹10 crore.
+- Small: investment ≤ ₹25 crore and turnover ≤ ₹100 crore.
+- Medium: investment ≤ ₹125 crore and turnover ≤ ₹500 crore.
 
-The official portal states registration is free, paperless and self-declaration based; Aadhaar is required, and PAN/GST-linked data is used as applicable. It also publishes the MSME thresholds effective 1 April 2025. See the official links above for current instructions.
+Both investment and turnover criteria apply. The prototype is a screening aid only; the applicable rules and linked government records determine actual classification.
+
+## GitHub Pages
+A GitHub Actions deployment workflow is included at `.github/workflows/pages.yml`. In the repository, open **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**. The workflow will then deploy the root static site on pushes to `main`. GitHub Pages makes the demo publicly accessible; keep sensitive information out of the repository.
 
 ## Project structure
-- `index.html` – interface
-- `styles.css` – responsive styling
-- `app.js` – deterministic rules, voice input, checklist and export
-- `docs/rules-and-test-cases.md` – rule notes and demo scenarios
-
-## Important threshold note
-Effective 1 April 2025, the published ceilings are:
-- Micro: investment ≤ ₹2.5 crore **and** turnover ≤ ₹10 crore
-- Small: investment ≤ ₹25 crore **and** turnover ≤ ₹100 crore
-- Medium: investment ≤ ₹125 crore **and** turnover ≤ ₹500 crore
-
-Classification uses a composite criterion; crossing either ceiling can move an enterprise upward. This demo uses these ceilings only as a screening aid. The official portal's linked government records and applicable rules determine actual treatment.
+- `index.html` — Navi interface
+- `styles.css` — independent visual identity and responsive layout
+- `app.js` — voice interaction, intake rules, source index, extraction, scenario tests and audit export
+- `docs/rules-and-test-cases.md` — source notes, scenario expectations and limitations
+- `.github/workflows/pages.yml` — GitHub Pages deployment
